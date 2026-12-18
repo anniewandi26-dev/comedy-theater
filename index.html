@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>18秒脱口秀：五分钟到了</title>
+  <title>18秒脱口秀：蛋糕是猫吃的</title>
   <style>
     :root {
       --bg: #090c10; --panel: #131822; --accent: #f59e0b;
@@ -111,7 +111,7 @@
   <div class="stage" id="stage">
     <div class="spotlight"></div>
     <div class="top-bar">
-      <div class="badge"><span class="dot"></span> 18S 双语脱口秀 · 五分钟到了</div>
+      <div class="badge"><span class="dot"></span> 18S 双语脱口秀 · 蛋糕是猫吃的</div>
       <div id="timer" style="font-variant-numeric: tabular-nums; color: #cbd5e1;">00:00 / 00:18</div>
     </div>
 
@@ -155,33 +155,33 @@
   const script = [
     {
       t: 0.0, av: "🧐🎤", st: "talk",
-      zh: "前排这位兄弟，女朋友问你到哪了，你是不是回的“马上到，还有五分钟”？",
-      en: "Front row bro, when your girlfriend asked where you are, did you say: five more minutes?",
+      zh: "前排大哥，你笑那么早干嘛？我一口都还没开呢。",
+      en: "Front row bro, why are you laughing already? I haven't even started.",
       aud: ""
     },
     {
-      t: 3.4, av: "🤨🍟", st: "",
-      zh: "（把麦递过去）别眨眼，全场都看着你呢！",
-      en: "(Hands him the mic) Don't blink. The whole room is watching!",
-      aud: "🗣️ 男观众：“对啊，我都说了还有五分钟！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"Yeah! I told her five more minutes!\"</span>"
+      t: 3.2, av: "🤨🎤", st: "",
+      zh: "（把麦递过去）来，告诉全场，你为什么先笑？",
+      en: "(Hands him the mic) Go on. Tell everyone why you laughed first.",
+      aud: "🗣️ 男观众：“我紧张！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"I'm nervous!\"</span>"
     },
     {
-      t: 6.6, av: "😱💥", st: "shock",
-      zh: "五分钟？！你人还坐这儿点薯条！你这五分钟是按光速算的，还是按结婚纪念日算的？！",
-      en: "FIVE MINUTES?! You're still here ordering fries! Is that five minutes in light speed, or anniversary time?!",
-      aud: "🗣️ 女观众：“他出门前还洗了个头！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"He even washed his hair before leaving!\"</span>",
+      t: 6.3, av: "😱💥", st: "shock",
+      zh: "紧张？你女朋友都没紧张，你先自首了！你不是来看演出的，你是来交代问题的！",
+      en: "Nervous? Your girlfriend isn't nervous. You already confessed! You didn't come for the show. You came to turn yourself in!",
+      aud: "🗣️ 女观众：“他昨天把我生日蛋糕吃了，还说是猫吃的！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"He ate my birthday cake and said the cat did it!\"</span>",
       laugh: true
     },
     {
-      t: 11.0, av: "🤭🔥", st: "talk",
-      zh: "看她刷手机的表情！那不是在等你，那是在给分手短信找错别字！",
-      en: "Look at her face on that phone! She's not waiting. She's proofreading the breakup text!",
+      t: 11.0, av: "🤭🐱", st: "talk",
+      zh: "猫？你家猫会拆丝带、会吹蜡烛、还会舔手指？兄弟，那不是猫，那是你本人换了件毛衣！",
+      en: "The cat? Can your cat untie ribbons, blow out candles, and lick its fingers? Bro, that wasn't a cat. That was you in a sweater!",
       aud: ""
     },
     {
-      t: 14.6, av: "🤣👏", st: "laugh",
-      zh: "下次别说马上到。你就直接说：我在跟人生告别。谢谢大家！",
-      en: "Next time don't say you're close. Just say: I'm saying goodbye to my life. Thank you!",
+      t: 14.7, av: "🤣👏", st: "laugh",
+      zh: "今晚别睡沙发了，去睡猫窝。猫都嫌你演技差。谢谢大家！",
+      en: "Don't take the couch tonight. Sleep in the cat bed. Even the cat thinks your acting is bad. Thank you!",
       aud: "", laugh: true
     }
   ];
@@ -213,7 +213,7 @@
   function laugh() {
     playDrum();
     const stage = document.getElementById('stage');
-    const tags = ["哈哈哈哈！", "HAHAHA! 😂", "他还在点薯条！", "Five more minutes!! 🍟", "分手短信都写好了！"];
+    const tags = ["哈哈哈哈！", "HAHAHA! 😂", "那猫成精了！", "The cat did WHAT? 🐱", "去睡猫窝！"];
     for (let i = 0; i < 5; i++) {
       const s = document.createElement('span');
       s.className = 'danmaku';
