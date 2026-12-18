@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>18秒脱口秀双语剧场</title>
+  <title>18秒脱口秀：五分钟到了</title>
   <style>
     :root {
       --bg: #090c10; --panel: #131822; --accent: #f59e0b;
@@ -111,7 +111,7 @@
   <div class="stage" id="stage">
     <div class="spotlight"></div>
     <div class="top-bar">
-      <div class="badge"><span class="dot"></span> 18S 双语脱口秀特辑</div>
+      <div class="badge"><span class="dot"></span> 18S 双语脱口秀 · 五分钟到了</div>
       <div id="timer" style="font-variant-numeric: tabular-nums; color: #cbd5e1;">00:00 / 00:18</div>
     </div>
 
@@ -155,33 +155,33 @@
   const script = [
     {
       t: 0.0, av: "🧐🎤", st: "talk",
-      zh: "嗨，前排穿黑衣服的兄弟，你们俩在一起多久了？",
-      en: "Hey bro in the black shirt, how long have you two been together?",
+      zh: "前排这位兄弟，女朋友问你到哪了，你是不是回的“马上到，还有五分钟”？",
+      en: "Front row bro, when your girlfriend asked where you are, did you say: five more minutes?",
       aud: ""
     },
     {
-      t: 3.5, av: "🤨👂", st: "",
-      zh: "（递麦克风）大声点！让全场观众都听见！",
-      en: "(Points mic) Say it louder so the whole crowd can hear!",
-      aud: "🗣️ 男观众：“五年了！整整五年！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"Five years! Five whole years!\"</span>"
+      t: 3.4, av: "🤨🍟", st: "",
+      zh: "（把麦递过去）别眨眼，全场都看着你呢！",
+      en: "(Hands him the mic) Don't blink. The whole room is watching!",
+      aud: "🗣️ 男观众：“对啊，我都说了还有五分钟！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"Yeah! I told her five more minutes!\"</span>"
     },
     {
-      t: 6.5, av: "😱💥", st: "shock",
-      zh: "五年？！兄弟，五年还不求婚，你在等她考律师执照吗？！",
-      en: "FIVE YEARS?! Bro, no ring yet? Are you waiting for her to pass the bar exam?!",
-      aud: "🗣️ 女观众：“就是！你快问问他！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"Exactly! Ask him why!\"</span>",
+      t: 6.6, av: "😱💥", st: "shock",
+      zh: "五分钟？！你人还坐这儿点薯条！你这五分钟是按光速算的，还是按结婚纪念日算的？！",
+      en: "FIVE MINUTES?! You're still here ordering fries! Is that five minutes in light speed, or anniversary time?!",
+      aud: "🗣️ 女观众：“他出门前还洗了个头！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"He even washed his hair before leaving!\"</span>",
       laugh: true
     },
     {
-      t: 10.8, av: "🤭🔥", st: "talk",
-      zh: "看她那个眼神！兄弟，今晚回家别睡沙发了，直接睡楼道吧！",
-      en: "Look at her eyes! Forget the couch tonight man, you're sleeping in the hallway!",
+      t: 11.0, av: "🤭🔥", st: "talk",
+      zh: "看她刷手机的表情！那不是在等你，那是在给分手短信找错别字！",
+      en: "Look at her face on that phone! She's not waiting. She's proofreading the breakup text!",
       aud: ""
     },
     {
-      t: 14.5, av: "🤣👏", st: "laugh",
-      zh: "祝你们百年好合！谢谢大家，我是今晚的主持人！",
-      en: "Wish you guys the best! Thank you everyone, goodnight!",
+      t: 14.6, av: "🤣👏", st: "laugh",
+      zh: "下次别说马上到。你就直接说：我在跟人生告别。谢谢大家！",
+      en: "Next time don't say you're close. Just say: I'm saying goodbye to my life. Thank you!",
       aud: "", laugh: true
     }
   ];
@@ -213,7 +213,7 @@
   function laugh() {
     playDrum();
     const stage = document.getElementById('stage');
-    const tags = ["哈哈哈哈！", "HAHAHA! 😂", "太真实了！", "So true!! 👏", "今晚睡楼道！"];
+    const tags = ["哈哈哈哈！", "HAHAHA! 😂", "他还在点薯条！", "Five more minutes!! 🍟", "分手短信都写好了！"];
     for (let i = 0; i < 5; i++) {
       const s = document.createElement('span');
       s.className = 'danmaku';
