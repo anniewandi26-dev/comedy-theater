@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18秒脱口秀双语剧场</title>
+  <style>
+    :root {
+      --bg: #090c10; --panel: #131822; --accent: #f59e0b;
+      --blue: #3b82f6; --text: #f8fafc; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 16px;
+    }
+    .theater {
+      width: 100%; max-width: 760px; background: var(--panel);
+      border: 1px solid #263042; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    }
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #090d16 85%);
+      overflow: hidden; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; padding: 18px;
+    }
+    .spotlight {
+      position: absolute; top: -20%; left: 50%; transform: translateX(-50%);
+      width: 340px; height: 140%; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,244,214,0.18) 0%, transparent 85%);
+      clip-path: polygon(35% 0%, 65% 0%, 100% 100%, 0% 100%);
+    }
+    .top-bar {
+      width: 100%; display: flex; justify-content: space-between;
+      align-items: center; z-index: 10; font-size: 0.85rem;
+    }
+    .badge {
+      background: rgba(239,68,68,0.2); color: #f87171;
+      border: 1px solid rgba(239,68,68,0.4); padding: 4px 10px;
+      border-radius: 99px; font-weight: 600; display: flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; background: #ef4444; border-radius: 50%; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0.2; } }
+
+    .comedian { position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; }
+    .avatar { font-size: 5rem; line-height: 1; transition: transform 0.25s; user-select: none; }
+    .avatar.talk { animation: bounce 0.35s infinite alternate; }
+    .avatar.shock { transform: scale(1.25) rotate(-6deg); }
+    .avatar.laugh { animation: shake 0.2s infinite; }
+    @keyframes bounce { to { transform: translateY(-6px) scale(1.04); } }
+    @keyframes shake { 0%,100% { transform: rotate(-4deg) scale(1.15); } 50% { transform: rotate(4deg) scale(1.15); } }
+    .mic { width: 4px; height: 50px; background: #94a3b8; margin-top: -5px; border-radius: 2px; position: relative; }
+    .mic::before { content: ""; position: absolute; top: -10px; left: -6px; width: 16px; height: 20px; background: #cbd5e1; border-radius: 8px; }
+
+    .bubble {
+      position: absolute; right: 6%; top: 34%; background: #1e293b;
+      border: 1px solid #38bdf8; color: #e0f2fe; padding: 8px 14px;
+      border-radius: 14px 14px 14px 2px; font-size: 0.85rem; max-width: 230px;
+      opacity: 0; transform: translateY(8px); transition: all 0.3s; z-index: 8;
+    }
+    .bubble.show { opacity: 1; transform: translateY(0); }
+
+    .sub-box {
+      z-index: 10; width: 94%; background: rgba(9,12,16,0.88);
+      border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px;
+      border-radius: 12px; text-align: center; min-height: 78px;
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .sub-zh { font-size: 1.15rem; font-weight: 700; color: #ffffff; }
+    .sub-en { font-size: 0.9rem; color: var(--accent); font-weight: 500; }
+    .hide { display: none !important; }
+
+    .danmaku {
+      position: absolute; white-space: nowrap; font-weight: 800; color: rgba(255,255,255,0.9);
+      text-shadow: 0 2px 6px #000; pointer-events: none; z-index: 12;
+      animation: fly 3s linear forwards;
+    }
+    @keyframes fly { from { transform: translateX(100%); } to { transform: translateX(-450%); opacity: 0; } }
+
+    .overlay {
+      position: absolute; inset: 0; background: rgba(9,12,16,0.82);
+      backdrop-filter: blur(4px); display: flex; flex-direction: column;
+      justify-content: center; align-items: center; z-index: 20; gap: 12px;
+    }
+    .play-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+      border: none; padding: 14px 28px; border-radius: 99px; font-size: 1.05rem;
+      font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(245,158,11,0.4);
+    }
+    .progress-wrap { width: 100%; height: 5px; background: #1e293b; }
+    .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #3b82f6, #f59e0b); }
+
+    .footer {
+      padding: 12px 18px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px; font-size: 0.85rem;
+    }
+    .btn-group { display: flex; gap: 6px; }
+    .btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+    }
+    .btn.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="theater">
+  <div class="stage" id="stage">
+    <div class="spotlight"></div>
+    <div class="top-bar">
+      <div class="badge"><span class="dot"></span> 18S 双语脱口秀特辑</div>
+      <div id="timer" style="font-variant-numeric: tabular-nums; color: #cbd5e1;">00:00 / 00:18</div>
+    </div>
+
+    <div class="bubble" id="bubble"></div>
+
+    <div class="comedian">
+      <div class="avatar" id="avatar">🎙️😏</div>
+      <div class="mic"></div>
+    </div>
+
+    <div class="sub-box">
+      <div class="sub-zh" id="subZh">点击开始播放（自带华语 + 英语双语字幕）</div>
+      <div class="sub-en" id="subEn">Click Play to start (Bilingual Chinese & English Subtitles)</div>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div style="font-size: 2.5rem;">🎭</div>
+      <button class="play-btn" onclick="startShow()">▶ 开始演出 (18秒 · 双语字幕)</button>
+    </div>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+
+  <div class="footer">
+    <div class="btn-group">
+      <button class="btn active" onclick="setLang('bi', this)">华英双语</button>
+      <button class="btn" onclick="setLang('zh', this)">仅华语</button>
+      <button class="btn" onclick="setLang('en', this)">仅英语</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn" onclick="laugh()">😂 现场起哄</button>
+      <button class="btn" onclick="startShow()">🔄 重播</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DURATION = 18.0;
+  let startTime = null, animFrame = null, triggered = new Set(), audioCtx = null;
+
+  const script = [
+    {
+      t: 0.0, av: "🧐🎤", st: "talk",
+      zh: "嗨，前排穿黑衣服的兄弟，你们俩在一起多久了？",
+      en: "Hey bro in the black shirt, how long have you two been together?",
+      aud: ""
+    },
+    {
+      t: 3.5, av: "🤨👂", st: "",
+      zh: "（递麦克风）大声点！让全场观众都听见！",
+      en: "(Points mic) Say it louder so the whole crowd can hear!",
+      aud: "🗣️ 男观众：“五年了！整整五年！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"Five years! Five whole years!\"</span>"
+    },
+    {
+      t: 6.5, av: "😱💥", st: "shock",
+      zh: "五年？！兄弟，五年还不求婚，你在等她考律师执照吗？！",
+      en: "FIVE YEARS?! Bro, no ring yet? Are you waiting for her to pass the bar exam?!",
+      aud: "🗣️ 女观众：“就是！你快问问他！”<br><span style='color:#fbbf24;font-size:0.78rem;'>\"Exactly! Ask him why!\"</span>",
+      laugh: true
+    },
+    {
+      t: 10.8, av: "🤭🔥", st: "talk",
+      zh: "看她那个眼神！兄弟，今晚回家别睡沙发了，直接睡楼道吧！",
+      en: "Look at her eyes! Forget the couch tonight man, you're sleeping in the hallway!",
+      aud: ""
+    },
+    {
+      t: 14.5, av: "🤣👏", st: "laugh",
+      zh: "祝你们百年好合！谢谢大家，我是今晚的主持人！",
+      en: "Wish you guys the best! Thank you everyone, goodnight!",
+      aud: "", laugh: true
+    }
+  ];
+
+  function setLang(mode, btn) {
+    document.querySelectorAll('.footer .btn-group:first-child .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const zh = document.getElementById('subZh'), en = document.getElementById('subEn');
+    zh.classList.toggle('hide', mode === 'en');
+    en.classList.toggle('hide', mode === 'zh');
+  }
+
+  function playDrum() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      [140, 160].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+        osc.frequency.exponentialRampToValueAtTime(50, now + idx * 0.16 + 0.12);
+        g.gain.setValueAtTime(0.35, now + idx * 0.16);
+        g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.16 + 0.12);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.13);
+      });
+    } catch (e) {}
+  }
+
+  function laugh() {
+    playDrum();
+    const stage = document.getElementById('stage');
+    const tags = ["哈哈哈哈！", "HAHAHA! 😂", "太真实了！", "So true!! 👏", "今晚睡楼道！"];
+    for (let i = 0; i < 5; i++) {
+      const s = document.createElement('span');
+      s.className = 'danmaku';
+      s.textContent = tags[Math.floor(Math.random() * tags.length)];
+      s.style.top = (15 + Math.random() * 55) + '%';
+      s.style.left = '100%';
+      s.style.fontSize = (0.9 + Math.random() * 0.4) + 'rem';
+      stage.appendChild(s);
+      setTimeout(() => s.remove(), 3100);
+    }
+  }
+
+  function startShow() {
+    document.getElementById('overlay').style.display = 'none';
+    triggered.clear();
+    startTime = performance.now();
+    if (animFrame) cancelAnimationFrame(animFrame);
+    loop();
+  }
+
+  function loop() {
+    const el = (performance.now() - startTime) / 1000;
+    const cur = Math.min(el, DURATION);
+    document.getElementById('timer').textContent = `00:${String(Math.floor(cur)).padStart(2, '0')} / 00:18`;
+    document.getElementById('bar').style.width = `${(cur / DURATION) * 100}%`;
+    for (let i = script.length - 1; i >= 0; i--) {
+      if (cur >= script[i].t) {
+        if (!triggered.has(i)) {
+          triggered.add(i);
+          const s = script[i];
+          const av = document.getElementById('avatar'), bub = document.getElementById('bubble');
+          av.textContent = s.av; av.className = 'avatar ' + s.st;
+          document.getElementById('subZh').textContent = s.zh;
+          document.getElementById('subEn').textContent = s.en;
+          bub.innerHTML = s.aud;
+          bub.classList.toggle('show', !!s.aud);
+          if (s.laugh) laugh();
+        }
+        break;
+      }
+    }
+    if (el < DURATION) animFrame = requestAnimationFrame(loop);
+    else {
+      const ov = document.getElementById('overlay');
+      ov.style.display = 'flex';
+      ov.querySelector('.play-btn').textContent = '🔄 演出结束 · 再看一遍';
+    }
+  }
+</script>
+</body>
+</html>
